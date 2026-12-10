@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An index runs from zero to one less than its dimension. A rectangle of height one still has six distinct cells at width six.",
+      "clause": "array-palette",
+      "conclusion": "Counting occurs over the function space of labelled cell positions, with a filter selecting the canonical arrays with one defect.",
+      "definitions": "Fin n × Fin k represents the row and column indices starting at zero. Fin 4 is precisely the palette with entries from zero through three.",
+      "dependencies": "Fin provides bounded indices, and Finset.univ in T enumerates the finite space of cell-to-palette functions before filtering.",
+      "hypotheses": "The prose introduces T on positive dimensions. The Lean definition is total on naturals, and all dimensions read by the proposition are positive.",
+      "nonvacuity": "The rectangle of height eight and width six has forty-eight cells, and its finite function space includes constant arrays before filtering.",
+      "quantifiers": "For each positive pair of dimensions, the count ranges over all functions on the corresponding indexed rectangle.",
+      "scope_and_credit": "The rectangle and four-value palette come from A229576 NAME. The T notation comes from A229578 NAME and its column-six cross-reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one, V, D and A have no row index. At width one, H, D and A have no column index. No family wraps to the opposite boundary.",
+      "clause": "free-king-edges",
+      "conclusion": "The canonical endpoint choices encode the undirected edges of the finite king grid with a distinct family for each of the four directions.",
+      "definitions": "H and V increase one coordinate. D increases both, and A increases the row while decreasing the column.",
+      "dependencies": "The lo and hi maps take a bounded adjacent-pair index to its lower and higher coordinate. The endpoint definitions use these maps directly.",
+      "hypotheses": "Both endpoints lie within the rectangle. Bounds of the form Fin (n - 1) or Fin (k - 1) implement adjacency with free boundaries.",
+      "nonvacuity": "The sharp height-eight instance at width six has edges of every constructor family, including both diagonal families.",
+      "quantifiers": "The four constructor families enumerate each eligible unordered neighboring pair exactly once for given dimensions.",
+      "scope_and_credit": "The four directions are listed in Hardin’s archived A229576 NAME. The construction preserves cell positions along both axes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No edges or no monochromatic edges makes unique existence false. Two monochromatic edges also make the predicate false.",
+      "clause": "exactly-one-defect",
+      "conclusion": "The filter accepts the defect condition exactly when the number of monochromatic edges is one.",
+      "definitions": "The mono predicate compares the values of f at the two specified endpoints. OneDefect applies unique existence to that predicate.",
+      "dependencies": "OneDefect uses only the edge type and mono. The fixed upstream proof file states its recurrence using the documented literal KingGrid.T count.",
+      "hypotheses": "All four edge families enter the same uniqueness test. The canonical colour convention is applied separately as a second filter.",
+      "nonvacuity": "In a single row of width six, the canonical colouring 0,0,1,0,1,0 has exactly one monochromatic horizontal edge.",
+      "quantifiers": "For each colouring f, the predicate asserts existence and uniqueness of an edge e whose endpoint colours agree.",
+      "scope_and_credit": "A229576 NAME calls the sole monochromatic edge one mistake. The archive uses one monochromatic bond for this same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell of a nonempty array there is no earlier position, so its label must be zero. Labels beyond the used palette prefix may be absent.",
+      "clause": "row-major-normalization",
+      "conclusion": "Each used colour is introduced after all smaller labels have already appeared, which implements canonical order of first appearances.",
+      "definitions": "Flattening Fin n × Fin k by row-major order indexes row r and column s at r times k plus s. The inverse retrieves the cell.",
+      "dependencies": "The Target uses finProdFinEquiv.symm to recover each cell from its finite scan index. Strict ordering is ordinary order on Fin.",
+      "hypotheses": "The strict comparisons are b below the current colour and j before i. The condition applies to colours as they occur.",
+      "nonvacuity": "The single-row array 0,0,1,0,1,0 satisfies the order and has one defect, illustrating that the filters can hold together.",
+      "quantifiers": "The condition ranges over every row-major position i and every smaller palette value b and requires an earlier index j for each such b.",
+      "scope_and_credit": "The first-appearance condition elaborates the row-major 0..3 order in A229576 NAME. It canonicalizes colours while retaining the original cell positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 8 the five heights are 8, 7, 6, 5 and 4, all within the positive-index source sequence.",
+      "clause": "count-width-offset",
+      "conclusion": "The target counts each acceptable canonical array once and uses this same count at the current index and all four lagged indices.",
+      "definitions": "T is the natural cardinality of all functions that meet both OneDefect and normal. The symbol a abbreviates its width-six specialization.",
+      "dependencies": "The count is a Finset filter followed by card. The integer casts are applied after each natural-number count has been formed.",
+      "hypotheses": "The first coordinate of OFFSET (1,1) specifies sequence index one. The threshold ensures that every index in the recurrence is in the source domain.",
+      "nonvacuity": "The original DATA starts at a(1) = 70 and lists a(8) = 7224. These are source data illustrating the chosen indexing.",
+      "quantifiers": "For each positive sequence index n, the sequence value uses the rectangle of height n and exactly six columns.",
+      "scope_and_credit": "A229576 NAME fixes width six and OFFSET starts at one. Its CROSSREFS identifies the same sequence as column six of A229578.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height seven is outside the quantified assertion. Height eight is included and its fourth lag is height four.",
+      "clause": "strict-universal-threshold",
+      "conclusion": "The equation is required for every allowed n. The proof obligation is the positive proposition expressed by wishpool_target_prop.",
+      "definitions": "The variable n is the number of rows, and every occurrence of T in the target fixes the number of columns to six.",
+      "dependencies": "The comparison is in natural numbers. Subtraction on those indices agrees with ordinary nonnegative subtraction throughout the allowed range.",
+      "hypotheses": "The strict inequality reproduces FORMULA’s n>7 exactly. It places no hypothesis on a finite cutoff or a choice of initial values.",
+      "nonvacuity": "The height eight satisfies 7 < n and the allowed heights continue without bound, so the assertion includes arbitrarily large grids.",
+      "quantifiers": "The theorem scope is universal over natural heights n with the single guard 7 < n, exactly the integer heights starting from eight.",
+      "scope_and_credit": "This is the first FORMULA line, labelled empirical with no separate byline or date. R. H. Hardin is credited for the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 8 instance compares a(8) with the stated combination of a(7), a(6), a(5) and a(4), preserving all signs at the boundary.",
+      "clause": "integer-recurrence",
+      "conclusion": "The signed coefficients at consecutive lags are 6, −13, 12 and −4 and the equality is taken in ℤ, matching FORMULA line one.",
+      "definitions": "The left term is T n 6 cast to ℤ. The four right-hand counts are cast the same way before multiplication and subtraction.",
+      "dependencies": "The Target imports Mathlib and uses integer arithmetic for the recurrence. HardinA229576.result at the fixed revision supplies the same equality for KingGrid.T.",
+      "hypotheses": "With 7 < n all lagged indices are positive. The sequence is fixed by the literal count rather than by arbitrary initial conditions.",
+      "nonvacuity": "The equality constrains each allowed finite count from the four earlier indices. The archive’s finite data do not replace the universal assertion.",
+      "quantifiers": "All five terms refer to the same width-six sequence at a universal natural n and the four integer lags from one through four.",
+      "scope_and_credit": "The archived A229576 recurrence is the source assertion. TrureTuring supplies the fixed proof of that recurrence, and Barker’s second FORMULA line is a separate identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ac4e8e3e8db94f58562f271c0f0228b96e6e46152f1e20982e2f8e5b0114a7a",
+  "repository": "lean4human/L4H-20261210-123120-4362-HardinA229576WidthSixOneDefectRecurrence",
+  "reviewer_operation": "site-review-8_6qMIkMroIzFI6nzKqmhkams2Dxe05qq2TPNGUjyZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete requested assertion is A229576 FORMULA line one, with its objects and indexing from NAME and OFFSET and the identification with A229578 column six from CROSSREFS. The seven clauses account for the array and palette, the four free-boundary edge families, the unique defect, the strict row-major rule, the width-six sequence at offset one, the universal threshold and the signed integer equality. The empirical generating function in FORMULA line two has its own author and includes initial-coefficient information outside this recurrence. The fixed Lean target therefore expresses the complete requested recurrence and each definition that gives its terms meaning.",
+  "source_digest": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$, let $T(n,k)$ count arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,k-1\\}\\to\\{0,1,2,3\\}$.",
+      "id": "array-palette",
+      "lean_fragment": "abbrev Hardin229576.Cell (n k : ℕ) := Fin n × Fin k\n\ninductive Hardin229576.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef Hardin229576.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef Hardin229576.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef Hardin229576.first {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.lo j)\n  | .V i j => (Hardin229576.lo i, j)\n  | .D i j => (Hardin229576.lo i, Hardin229576.lo j)\n  | .A i j => (Hardin229576.lo i, Hardin229576.hi j)\n\ndef Hardin229576.second {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.hi j)\n  | .V i j => (Hardin229576.hi i, j)\n  | .D i j => (Hardin229576.hi i, Hardin229576.hi j)\n  | .A i j => (Hardin229576.hi i, Hardin229576.lo j)\n\ndef Hardin229576.mono {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4)\n    (e : Hardin229576.Edge n k) : Prop :=\n  f (Hardin229576.first e) = f (Hardin229576.second e)\n\ndef Hardin229576.OneDefect {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∃! e : Hardin229576.Edge n k, Hardin229576.mono f e\n\ndef Hardin229576.normal {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b\n\nnoncomputable def Hardin229576.T (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Hardin229576.Cell n k → Fin 4 =>\n    Hardin229576.OneDefect f ∧ Hardin229576.normal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join each pair of horizontally, vertically, diagonally or antidiagonally neighbouring cells by one undirected edge, with free boundaries.",
+      "id": "free-king-edges",
+      "lean_fragment": "inductive Hardin229576.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef Hardin229576.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef Hardin229576.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef Hardin229576.first {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.lo j)\n  | .V i j => (Hardin229576.lo i, j)\n  | .D i j => (Hardin229576.lo i, Hardin229576.lo j)\n  | .A i j => (Hardin229576.lo i, Hardin229576.hi j)\n\ndef Hardin229576.second {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.hi j)\n  | .V i j => (Hardin229576.hi i, j)\n  | .D i j => (Hardin229576.hi i, Hardin229576.hi j)\n  | .A i j => (Hardin229576.hi i, Hardin229576.lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count exactly those arrays with precisely one edge whose two cells have equal colours.",
+      "id": "exactly-one-defect",
+      "lean_fragment": "def Hardin229576.mono {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4)\n    (e : Hardin229576.Edge n k) : Prop :=\n  f (Hardin229576.first e) = f (Hardin229576.second e)\n\ndef Hardin229576.OneDefect {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∃! e : Hardin229576.Edge n k, Hardin229576.mono f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Introduce colours in row-major order: whenever a cell has colour $b$, every colour $0\\le c<b$ must have appeared in a strictly earlier cell of that order.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def Hardin229576.normal {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(n)=T(n,6)$. The OEIS offset is $1$.",
+      "id": "count-width-offset",
+      "lean_fragment": "noncomputable def Hardin229576.T (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Hardin229576.Cell n k → Fin 4 =>\n    Hardin229576.OneDefect f ∧ Hardin229576.normal f)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (Hardin229576.T n 6 : ℤ) =\n      6 * (Hardin229576.T (n - 1) 6 : ℤ) - 13 * (Hardin229576.T (n - 2) 6 : ℤ) +\n      12 * (Hardin229576.T (n - 3) 6 : ℤ) - 4 * (Hardin229576.T (n - 4) 6 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the empirical recurrence in OEIS A229576 for the canonical four-colouring counts defined below. For every natural number $n>7$,",
+      "id": "strict-universal-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (Hardin229576.T n 6 : ℤ) =\n      6 * (Hardin229576.T (n - 1) 6 : ℤ) - 13 * (Hardin229576.T (n - 2) 6 : ℤ) +\n      12 * (Hardin229576.T (n - 3) 6 : ℤ) - 4 * (Hardin229576.T (n - 4) 6 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$\nThe equality is in $\\mathbb{Z}$.",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (Hardin229576.T n 6 : ℤ) =\n      6 * (Hardin229576.T (n - 1) 6 : ℤ) - 13 * (Hardin229576.T (n - 2) 6 : ℤ) +\n      12 * (Hardin229576.T (n - 3) 6 : ℤ) - 4 * (Hardin229576.T (n - 4) 6 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2653834ef11ae6c7d18fd4d98f8282701e06863f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts arrays with the four free-boundary edge families, a unique monochromatic edge and row-major first appearances. It states the original four-step recurrence as an integer equality under its published threshold.",
+      "credit": "R. H. Hardin is the author of OEIS A229576, dated 26 September 2013. Its recurrence is marked empirical and has no separate byline or date. TrureTuring supplies a proof of the entire recurrence in HardinA229576.result. Colin Barker is credited for the separate empirical generating function.",
+      "motivation": "The sequence records the number of canonical four-colour configurations with exactly one monochromatic bond on a finite king-grid strip of width six. The recurrence describes that count at every height from eight onward.",
+      "statement": "Prove the empirical recurrence in OEIS A229576 for the canonical four-colouring counts defined below. For every natural number $n>7$,\n$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$\nThe equality is in $\\mathbb{Z}$.",
+      "title": "OEIS A229576: recurrence for one-defect four-colourings of width 6"
+    },
+    "zh": {
+      "contribution": "Lean 直接定义四种格点邻接、唯一同色边与行优先的颜色首次出现顺序，并将原条目给出的四步递推按严格下界表述为整数等式。",
+      "credit": "R. H. Hardin 是署期为 2013 年 9 月 26 日的 OEIS A229576 条目作者。递推式标为经验式，未单独署名或署期。TrureTuring 的 HardinA229576.result 证明完整递推。独立的经验生成函数署名为 Colin Barker。",
+      "motivation": "数列统计宽度为六、采用自由边界的有限王图条带中，恰有一条同色边的规范四色染色。递推式刻画高度从八开始的每一项计数。",
+      "statement": "证明 OEIS A229576 关于下述规范四色染色计数的经验递推式。对每个自然数 $n>7$，都有\n$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$\n等式在 $\\mathbb{Z}$ 中成立。",
+      "title": "OEIS A229576：宽度为 6 的恰一缺陷四色染色递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123120-4362-HardinA229576WidthSixOneDefectRecurrence",
+  "review_scope": {
+    "boundary_cases": "All edges have endpoints inside the rectangle. At the first allowed height n = 8 the least lagged height is 4, so none of the lagged natural subtractions truncates and every index lies within the offset-one sequence.",
+    "correspondence": {
+      "conclusion": "The target gives the positive equality in ℤ between the count at n and the four preceding counts with signed coefficients 6, −13, 12 and −4.",
+      "correspondence": "The source uses a(n) for the width-six count, which is spelled out as Hardin229576.T n 6 in Lean. The five counts are cast to integers separately and used in the original order.",
+      "definitions": "The Lean target indexes the cells and palette with Fin, gives each king adjacency one constructor instance, requires exactly one monochromatic edge, and imposes row-major first appearances before taking the finite cardinality.",
+      "hypotheses": "The sequence counts arrays of positive height at width six with free boundaries. The recurrence quantifies over n : ℕ with 7 < n and has no auxiliary hypothesis.",
+      "reviewer": "site-review-8_6qMIkMroIzFI6nzKqmhkams2Dxe05qq2TPNGUjyZo",
+      "scope": "The registered proposition is the complete first FORMULA line of A229576 and duplicates A229578 column six. The other columns and Barker’s generating function are separately identified source assertions.",
+      "source_statement": "A229576 NAME defines the canonical four-colour arrays, OFFSET starts the sequence at one, and the first FORMULA line gives the recurrence for every n greater than seven."
+    },
+    "dependencies": "The frozen statement imports Mathlib only and defines its own count. The separately supplied Solution.lean bridges that count to KingGrid.T and cites HardinA229576.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The cell domain is Fin n × Fin k for positive dimensions, the palette is Fin 4, and the counted arrays produce natural cardinalities. The equality itself is computed in ℤ.",
+    "nonvacuity": "Height eight satisfies the guard, and it is followed by every larger natural height. Both counting filters can hold simultaneously, as in the single-row colouring 0,0,1,0,1,0.",
+    "preparer": "site-publication-2653834ef11ae6c7d18fd4d98f8282701e06863f",
+    "reviewer": "site-review-8_6qMIkMroIzFI6nzKqmhkams2Dxe05qq2TPNGUjyZo",
+    "source_sha256": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2",
+    "target_digest": "b6df5f1f4ac88aac6d9fd16833a0faaf41545b64b18447e485182ef21f3b42d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229576, NAME and OFFSET (1,1), FORMULA, first line (the empirical recurrence for n>7).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is the entry author (September 26, 2013). The recurrence is labelled empirical, with no separate byline or date in the archived entry. Colin Barker is credited for the second FORMULA line, the empirical generating function (September 19, 2018). The cited TrureTuring declaration proves the complete recurrence with the stated threshold. The archive reports a bounded literature check.",
+    "revision": "2653834ef11ae6c7d18fd4d98f8282701e06863f",
+    "sha256": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2"
+  },
+  "source_digest": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2",
+  "sources": {
+    "README.md": {
+      "sha256": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin229576.Cell (n k : ℕ) := Fin n × Fin k\n\ninductive Hardin229576.Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef Hardin229576.lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef Hardin229576.hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef Hardin229576.first {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.lo j)\n  | .V i j => (Hardin229576.lo i, j)\n  | .D i j => (Hardin229576.lo i, Hardin229576.lo j)\n  | .A i j => (Hardin229576.lo i, Hardin229576.hi j)\n\ndef Hardin229576.second {n k : ℕ} : Hardin229576.Edge n k → Hardin229576.Cell n k\n  | .H i j => (i, Hardin229576.hi j)\n  | .V i j => (Hardin229576.hi i, j)\n  | .D i j => (Hardin229576.hi i, Hardin229576.hi j)\n  | .A i j => (Hardin229576.hi i, Hardin229576.lo j)\n\ndef Hardin229576.mono {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4)\n    (e : Hardin229576.Edge n k) : Prop :=\n  f (Hardin229576.first e) = f (Hardin229576.second e)\n\ndef Hardin229576.OneDefect {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∃! e : Hardin229576.Edge n k, Hardin229576.mono f e\n\ndef Hardin229576.normal {n k : ℕ} (f : Hardin229576.Cell n k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b\n\nnoncomputable def Hardin229576.T (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Hardin229576.Cell n k → Fin 4 =>\n    Hardin229576.OneDefect f ∧ Hardin229576.normal f)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (Hardin229576.T n 6 : ℤ) =\n      6 * (Hardin229576.T (n - 1) 6 : ℤ) - 13 * (Hardin229576.T (n - 2) 6 : ℤ) +\n      12 * (Hardin229576.T (n - 3) 6 : ℤ) - 4 * (Hardin229576.T (n - 4) 6 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "b6df5f1f4ac88aac6d9fd16833a0faaf41545b64b18447e485182ef21f3b42d6"
+  },
+  "target_id": "proposition"
+}
