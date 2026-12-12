@@ -24,6 +24,30 @@
           "value": "该递推式精确刻画自由边界、宽度 6 的王图格点上四态 Potts 反铁磁模型恰一不满足边的有限构型计数，颜色重标号视为等价。"
         }
       },
+      "review": {
+        "boundary_cases": "All edges have endpoints inside the rectangle. At the first allowed height n = 8 the least lagged height is 4, so none of the lagged natural subtractions truncates and every index lies within the offset-one sequence.",
+        "correspondence": {
+          "conclusion": "The target gives the positive equality in ℤ between the count at n and the four preceding counts with signed coefficients 6, −13, 12 and −4.",
+          "correspondence": "The source uses a(n) for the width-six count, which is spelled out as Hardin229576.T n 6 in Lean. The five counts are cast to integers separately and used in the original order.",
+          "definitions": "The Lean target indexes the cells and palette with Fin, gives each king adjacency one constructor instance, requires exactly one monochromatic edge, and imposes row-major first appearances before taking the finite cardinality.",
+          "hypotheses": "The sequence counts arrays of positive height at width six with free boundaries. The recurrence quantifies over n : ℕ with 7 < n and has no auxiliary hypothesis.",
+          "reviewer": "site-review-8_6qMIkMroIzFI6nzKqmhkams2Dxe05qq2TPNGUjyZo",
+          "scope": "The registered proposition is the complete first FORMULA line of A229576 and duplicates A229578 column six. The other columns and Barker’s generating function are separately identified source assertions.",
+          "source_statement": "A229576 NAME defines the canonical four-colour arrays, OFFSET starts the sequence at one, and the first FORMULA line gives the recurrence for every n greater than seven."
+        },
+        "dependencies": "The frozen statement imports Mathlib only and defines its own count. The separately supplied Solution.lean bridges that count to KingGrid.T and cites HardinA229576.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The cell domain is Fin n × Fin k for positive dimensions, the palette is Fin 4, and the counted arrays produce natural cardinalities. The equality itself is computed in ℤ.",
+        "evidence": {
+          "audit_sha256": "57f79bcb688d177efff2f8294a01fd74cea937eb43cc6a2b7207c3587a62f05b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ac4e8e3e8db94f58562f271c0f0228b96e6e46152f1e20982e2f8e5b0114a7a"
+        },
+        "nonvacuity": "Height eight satisfies the guard, and it is followed by every larger natural height. Both counting filters can hold simultaneously, as in the single-row colouring 0,0,1,0,1,0.",
+        "preparer": "site-publication-2653834ef11ae6c7d18fd4d98f8282701e06863f",
+        "reviewer": "site-review-8_6qMIkMroIzFI6nzKqmhkams2Dxe05qq2TPNGUjyZo",
+        "source_sha256": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2",
+        "target_digest": "b6df5f1f4ac88aac6d9fd16833a0faaf41545b64b18447e485182ef21f3b42d6"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2653834ef11ae6c7d18fd4d98f8282701e06863f",
         "sha256": "92977144202aaac17c4ff7beb6a84bc39050bfa315eb9374d480b0ceb2abc0c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6df5f1f4ac88aac6d9fd16833a0faaf41545b64b18447e485182ef21f3b42d6"
     }
   }
